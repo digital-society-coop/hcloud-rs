@@ -5,9 +5,9 @@ regenerate:
     jq -f build/oai31to30.jq build/hcloud.openapi31.json > build/hcloud.openapi30.json
     cargo +nightly progenitor \
         -i build/hcloud.openapi30.json \
-        -o "{{ target }}/hcloud_client" \
-        -n hcloud-client \
+        -o "{{ target }}" \
+        -n hcloud-openapi \
         -v 0.1.0 \
         --include-client true \
         --license-name MIT
-    cp -R "{{ target }}/hcloud_client/"* .
+    cp -R "{{ target }}/"* crates/hcloud-openapi

@@ -23,7 +23,7 @@ async fn main() -> anyhow::Result<()> {
         .build()
         .context("failed to build client")?;
 
-    let hcloud = hcloud_client::Client::new_with_client(HCLOUD_BASE_URL, client);
+    let hcloud = hcloud_openapi::Client::new_with_client(HCLOUD_BASE_URL, client);
 
     let server_types = hcloud
         .list_server_types(None, None, None, None)
