@@ -1,3 +1,23 @@
 [workspace]
 resolver = "3"
 members = ["crates/*"]
+
+[package]
+name = "hcloud"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default-tls = ["reqwest/default-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]
+rustls-no-provider = ["reqwest/rustls-no-provider"]
+
+[dependencies]
+hcloud-openapi = { version = "0.1.0", path = "crates/hcloud-openapi" }
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "stream"] }
+
+[dev-dependencies]
+anyhow = "1.0.105"
+tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread"] }
+reqwest = { version = "0.13", default-features = false, features = ["default-tls", "json", "query", "stream"] }

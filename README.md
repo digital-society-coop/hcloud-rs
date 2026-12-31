@@ -1,8 +1,10 @@
 # digitalsociety-coop/hcloud-openapi
 
-An unofficial Rust crate for working with the [Hetzner Cloud API](https://docs.hetzner.cloud/).
+Unofficial Rust crates for working with the [Hetzner Cloud API](https://docs.hetzner.cloud/).
 
-Currently, the crate is fully generated from the [official Hetzner Cloud OpenAPI spec][spec] using [progenitor] (with a simple [conversion] from OpenAPI 3.1 to OpenAPI 3.0).
+The `hcloud-openapi` crate is fully generated from the [official Hetzner Cloud OpenAPI spec][spec] using [progenitor] (with a simple [conversion] from OpenAPI 3.1 to OpenAPI 3.0).
+
+The `hcloud` crate offers a convenient entrypoint and may grow some higher level features.
 
 See [examples/usage.rs] for basic usage.
 
