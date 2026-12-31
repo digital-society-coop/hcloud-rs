@@ -12,3 +12,6 @@ regenerate:
         --include-client true \
         --license-name MIT
     cp -R "{{ target }}/"* crates/hcloud-openapi
+    cargo fmt
+    # The generated crate's doctests come from the OpenAPI spec and don't compile, so skip them.
+    printf '\n[lib]\ndoctest = false\n' >> crates/hcloud-openapi/Cargo.toml
