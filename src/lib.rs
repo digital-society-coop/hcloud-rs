@@ -1,7 +1,10 @@
+mod server_type;
+
 use std::fmt;
 
 use reqwest::header;
 
+pub use crate::server_type::*;
 pub use hcloud_openapi as openapi;
 
 const BASE_URL: &str = "https://api.hetzner.cloud/v1";
@@ -61,4 +64,31 @@ impl std::error::Error for ClientError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         Some(self.error.as_ref())
     }
+}
+
+#[macro_export]
+macro_rules! list_all_pages {
+    ($op:expr, $items:ident) => {{
+        let op = $op.per_page(50);
+        let mut items = Vec::new();
+        let mut next_page = Some(1u64);
+
+        loop {
+            if let Some(page) = next_page {
+                match op.clone().page(page).send().await {
+                    Ok(response) => {
+                        next_page = response
+                            .meta
+                            .pagination
+                            .next_page
+                            .map(|i| i.cast_unsigned());
+                        items.extend(response.into_inner().$items);
+                    }
+                    Err(error) => break Err(error),
+                }
+            } else {
+                break Ok(items);
+            }
+        }
+    }};
 }

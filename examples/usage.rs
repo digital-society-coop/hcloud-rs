@@ -1,4 +1,4 @@
-use std::env;
+use std::{env, io};
 
 use anyhow::Context;
 
@@ -9,11 +9,13 @@ async fn main() -> anyhow::Result<()> {
     let hcloud = hcloud::client(&hcloud_token)?;
 
     let server_types = hcloud
-        .list_server_types(None, None, None, None)
+        .list_server_types()
+        .send()
         .await
         .context("failed to list server types")?;
 
-    println!("{server_types:#?}");
+    serde_json::to_writer_pretty(io::stdout(), &server_types.server_types)
+        .context("failed to write server_types to stdout")?;
 
     Ok(())
 }

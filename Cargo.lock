@@ -311,6 +311,7 @@ dependencies = [
  "anyhow",
  "hcloud-openapi",
  "reqwest",
+ "serde_json",
  "tokio",
 ]
 

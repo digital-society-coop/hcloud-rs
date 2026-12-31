@@ -21,3 +21,4 @@ reqwest = { version = "0.13", default-features = false, features = ["json", "que
 anyhow = "1.0.105"
 tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread"] }
 reqwest = { version = "0.13", default-features = false, features = ["default-tls", "json", "query", "stream"] }
+serde_json = "1.0.158"

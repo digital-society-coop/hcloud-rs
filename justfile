@@ -8,6 +8,7 @@ regenerate:
         -o "{{ target }}" \
         -n hcloud-openapi \
         -v 0.1.0 \
+        --interface builder \
         --include-client true \
         --license-name MIT
     cp -R "{{ target }}/"* crates/hcloud-openapi
